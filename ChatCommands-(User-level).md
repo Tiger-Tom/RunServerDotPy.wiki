@@ -1,4 +1,4 @@
-[↩ Back](https://github.com/Tiger-Tom/RunServerDotPy/wiki/ChatCommands)
+[↩ Back](https://github.com/Tiger-Tom/RunServerDotPy/wiki/ChatCommands) [🏠 Home](https://github.com/Tiger-Tom/RunServerDotPy/wiki)
 ### User-level ChatCommands  
 The prefix of ChatCommands is, by default, ";". If you have an customized prefix, then you can just replace ";" with whatever prefix you chose.  
 A set of [] brackets identifies a variable, a star (*) after the name identifies the variable as optional.  
