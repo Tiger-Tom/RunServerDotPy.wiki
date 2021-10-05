@@ -1,4 +1,4 @@
-[↩ Back](https://github.com/Tiger-Tom/RunServerDotPy/wiki)
+[🏠 Home](https://github.com/Tiger-Tom/RunServerDotPy/wiki)
 
 ### ChatCommands
 ChatCommands are commands that users can run by entering a certain character in the server's chat, by using a customizable prefix (the default is ";", set by ./RunServerDotPy/Config/chatCommandPrefix.conf (if you customize yours, just replace ";" with whatever you have set). There are 3 different "tiers" of ChatCommands:
