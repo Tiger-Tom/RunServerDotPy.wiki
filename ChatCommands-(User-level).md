@@ -1,1 +1,1 @@
-[<----](https://github.com/Tiger-Tom/RunServerDotPy/wiki/ChatCommands)
+[↩ Back](https://github.com/Tiger-Tom/RunServerDotPy/wiki/ChatCommands)
