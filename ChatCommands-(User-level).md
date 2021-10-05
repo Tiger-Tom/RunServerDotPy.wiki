@@ -1,1 +1,1 @@
-ChatCommands (User-level)
+[<----](https://github.com/Tiger-Tom/RunServerDotPy/wiki/ChatCommands)
