@@ -1,8 +1,8 @@
 [↩ Back](https://github.com/Tiger-Tom/RunServerDotPy/wiki/ChatCommands) [🏠 Home](https://github.com/Tiger-Tom/RunServerDotPy/wiki)
 ### User-level ChatCommands  
 The prefix of ChatCommands is, by default, ";". If you have an customized prefix, then you can just replace ";" with whatever prefix you chose.  
-A set of [] brackets identifies a variable, a star (*) after the name indicates that the variable as optional.  
-A set of {} brackets identifies a flag. Any amount of flags can be used, unless specified otherwise.  
+A set of [] brackets denotes a variable, a star (*) after the name indicates that the variable as optional.  
+A set of {} brackets denotes a flag. Any amount of flags can be used, unless specified otherwise.  
 A | pipe can be used to show an alternative to a command.  
 
 ***
