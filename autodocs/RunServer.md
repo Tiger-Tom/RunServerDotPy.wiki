@@ -1,5 +1,5 @@
 *This documentation was generated with `devel/makedoc.py`*
-> Documentation is generated from the source code.
+> Documentation is generated from the source code.  
 > Documentation is quite probably incomplete or inaccurate, just look at this script!
 
 # `RunServer` (imported as `RS`)
@@ -7,13 +7,14 @@
 
 # `Bootstrapper` (`RunServer.Bootstrapper` | `RS.BS`)
 [`_rsruntime/rs_BOOTSTRAP.py`](/_rsruntime/rs_BOOTSTRAP.py "Source")  
-[Standalone doc: parts/RunServer/Bootstrapper.md](./parts/RunServer/Bootstrapper.md)  
+[Standalone doc: parts/RunServer/RunServer.Bootstrapper.md](RunServer.Bootstrapper.md)  
 > Does the necessary startup and take-down for RunServer
 
 ## close(...)
 ```python
 def close(do_exit: bool | int = False)
 ```
+
 [`_rsruntime/rs_BOOTSTRAP.py@235:243`](/_rsruntime/rs_BOOTSTRAP.py#L235)
 
 <details>
@@ -38,6 +39,7 @@ def close(self, do_exit: bool | int = False):
 ```python
 def register_onclose(cb: Callable)
 ```
+
 [`_rsruntime/rs_BOOTSTRAP.py@244:246`](/_rsruntime/rs_BOOTSTRAP.py#L244)
 
 <details>
@@ -54,17 +56,18 @@ def register_onclose(self, cb: typing.Callable[[], None]):
 
 
 # `Util` (`RunServer.Util` | `RS.U`)
-[Standalone doc: parts/RunServer/Util.md](./parts/RunServer/Util.md)  
+[Standalone doc: parts/RunServer/RunServer.Util.md](RunServer.Util.md)  
 
 ## `BetterPPrinter` (`RunServer.Util.BetterPPrinter` | `RS.U.BetterPPrinter`)
 [`_rsruntime/util/betterprettyprinter.py`](/_rsruntime/util/betterprettyprinter.py "Source")  
-[Standalone doc: parts/RunServer/Util/BetterPPrinter.md](./parts/RunServer/Util/BetterPPrinter.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.BetterPPrinter.md](RunServer.Util.BetterPPrinter.md)  
 
 ### format(...)
 ```python
 @staticmethod
 def format(self, obj, _indent_: int = 0) -> Generator[str, None, None]
 ```
+
 [`_rsruntime/util/betterprettyprinter.py@35:67`](/_rsruntime/util/betterprettyprinter.py#L35)
 > <no doc>
 
@@ -73,6 +76,7 @@ def format(self, obj, _indent_: int = 0) -> Generator[str, None, None]
 @staticmethod
 def formats(self, obj, joiner: str = '') -> str
 ```
+
 [`_rsruntime/util/betterprettyprinter.py@68:69`](/_rsruntime/util/betterprettyprinter.py#L68)
 
 <details>
@@ -99,6 +103,7 @@ def writes(...)
     end: str = '\n', delay: float | None = None, collect: list | Callable(str) | None = None
 ```
 </details>
+
 [`_rsruntime/util/betterprettyprinter.py@70:78`](/_rsruntime/util/betterprettyprinter.py#L70)
 
 <details>
@@ -121,7 +126,7 @@ def writes(self, obj, fp=sys.stdout, end: str = '\n', delay: float | None = None
 
 ## `Hooks` (`RunServer.Util.Hooks` | `RS.U.Hooks`)
 [`_rsruntime/util/hooks.py`](/_rsruntime/util/hooks.py "Source")  
-[Standalone doc: parts/RunServer/Util/Hooks.md](./parts/RunServer/Util/Hooks.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.Hooks.md](RunServer.Util.Hooks.md)  
 > The most caustic generic hooks class
 >> Has no difference in behavior from GenericHooks other than typehinting
 >>> basically syntactic sugar for dict[typing.Hashable, typing.Callable]
@@ -132,6 +137,7 @@ def writes(self, obj, fp=sys.stdout, end: str = '\n', delay: float | None = None
 @staticmethod
 def register(self, hook: HookType, callback: FuncType)
 ```
+
 [`_rsruntime/util/hooks.py@22:25`](/_rsruntime/util/hooks.py#L22)
 
 <details>
@@ -152,6 +158,7 @@ def register(self, hook: HookType, callback: FuncType):
 @staticmethod
 def unregister(self, hook: HookType, callback: FuncType)
 ```
+
 [`_rsruntime/util/hooks.py@26:29`](/_rsruntime/util/hooks.py#L26)
 
 <details>
@@ -172,6 +179,7 @@ def unregister(self, hook: HookType, callback: FuncType):
 @staticmethod
 def unregister_hook(self, hook: HookType)
 ```
+
 [`_rsruntime/util/hooks.py@30:33`](/_rsruntime/util/hooks.py#L30)
 
 <details>
@@ -189,7 +197,7 @@ def unregister_hook(self, hook: HookType):
 
 ## `INIBackedDict` (`RunServer.Util.INIBackedDict` | `RS.U.INIBackedDict`)
 [`_rsruntime/util/fbd.py`](/_rsruntime/util/fbd.py "Source")  
-[Standalone doc: parts/RunServer/Util/INIBackedDict.md](./parts/RunServer/Util/INIBackedDict.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.INIBackedDict.md](RunServer.Util.INIBackedDict.md)  
 > A FileBackedDict implementation that uses ConfigParser as a backend
 
 ### bettergetter(...)
@@ -205,6 +213,7 @@ def bettergetter(...) -> Deserialized | Any
     set_default: bool = True
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@137:153`](/_rsruntime/util/fbd.py#L137)
 
 <details>
@@ -231,9 +240,9 @@ def bettergetter(self, key: Key, default: typing.ForwardRef('FileBackedDict.Beha
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then:
->> if default is Behavior.RAISE: raises KeyError
+>> if default is Behavior.RAISE: raises KeyError  
 >> otherwise: returns default, and if set_default is truthy then sets the key to default
 
 ### contains(...)
@@ -241,6 +250,7 @@ def bettergetter(self, key: Key, default: typing.ForwardRef('FileBackedDict.Beha
 @staticmethod
 def contains(self, key: Key, _tree: MutableMapping | None = None) -> bool
 ```
+
 [`_rsruntime/util/fbd.py@188:194`](/_rsruntime/util/fbd.py#L188)
 
 <details>
@@ -272,6 +282,7 @@ def get(...) -> Deserialized
     _tree: MutableMapping | None = None
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@160:175`](/_rsruntime/util/fbd.py#L160)
 
 <details>
@@ -297,7 +308,7 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then raises KeyError if default is Behavior.RAISE, otherwise returns default
 
 ### get(...)
@@ -313,6 +324,7 @@ def get(...) -> Deserialized
     _tree: MutableMapping | None = None
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@160:175`](/_rsruntime/util/fbd.py#L160)
 
 <details>
@@ -338,7 +350,7 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then raises KeyError if default is Behavior.RAISE, otherwise returns default
 
 ### is_autosyncing(...)
@@ -346,6 +358,7 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 @staticmethod
 def is_autosyncing(self) -> bool
 ```
+
 [`_rsruntime/util/fbd.py@97:100`](/_rsruntime/util/fbd.py#L97)
 
 <details>
@@ -366,6 +379,7 @@ def is_autosyncing(self) -> bool:
 @staticmethod
 def items_full(self, start_key: Key, key_join: bool = True) -> Generator[tuple[str | tuple[str, ...], Deserialized], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@197:200`](/_rsruntime/util/fbd.py#L197)
 
 <details>
@@ -386,6 +400,7 @@ def items_full(self, start_key: Key, key_join: bool = True) -> typing.Generator[
 @staticmethod
 def items_short(self, start_key: Key)
 ```
+
 [`_rsruntime/util/fbd.py@201:204`](/_rsruntime/util/fbd.py#L201)
 
 <details>
@@ -406,6 +421,7 @@ def items_short(self, start_key: Key):
 @classmethod
 def key(key: Key, top_level: bool = False) -> tuple[str, Ellipsis]
 ```
+
 [`_rsruntime/util/fbd.py@65:78`](/_rsruntime/util/fbd.py#L65)
 
 <details>
@@ -436,6 +452,7 @@ def key(cls, key: Key, *, top_level: bool = False) -> tuple[str, ...]: # key key
 @staticmethod
 def keys(self, start_key: Key | None = None, key_join: bool = True) -> Generator[str | tuple[str, ...], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@205:214`](/_rsruntime/util/fbd.py#L205)
 
 <details>
@@ -462,6 +479,7 @@ def keys(self, start_key: Key | None = None, key_join: bool = True) -> typing.Ge
 @staticmethod
 def path_from_topkey(self, topkey: str)
 ```
+
 [`_rsruntime/util/fbd.py@79:81`](/_rsruntime/util/fbd.py#L79)
 
 <details>
@@ -481,6 +499,7 @@ def path_from_topkey(self, topkey: str):
 @staticmethod
 def readin(self, topkey: str)
 ```
+
 [`_rsruntime/util/fbd.py@127:132`](/_rsruntime/util/fbd.py#L127)
 
 <details>
@@ -503,6 +522,7 @@ def readin(self, topkey: str):
 @staticmethod
 def readin_modified(self)
 ```
+
 [`_rsruntime/util/fbd.py@116:126`](/_rsruntime/util/fbd.py#L116)
 
 <details>
@@ -538,6 +558,7 @@ def setitem(...)
     _tree: MutableMapping | None = None
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@178:185`](/_rsruntime/util/fbd.py#L178)
 
 <details>
@@ -562,6 +583,7 @@ def setitem(self, key: Key, val: Serializable, *, _tree: MutableMapping | None =
 @staticmethod
 def sort(self, by: Callable(str | tuple[str, ...]) -> Any = <lambda>)
 ```
+
 [`_rsruntime/util/fbd.py@277:283`](/_rsruntime/util/fbd.py#L277)
 
 <details>
@@ -585,6 +607,7 @@ def sort(self, by: typing.Callable[[str | tuple[str, ...]], typing.Any] = lambda
 @staticmethod
 def start_autosync(self)
 ```
+
 [`_rsruntime/util/fbd.py@89:92`](/_rsruntime/util/fbd.py#L89)
 
 <details>
@@ -605,6 +628,7 @@ def start_autosync(self):
 @staticmethod
 def stop_autosync(self)
 ```
+
 [`_rsruntime/util/fbd.py@93:96`](/_rsruntime/util/fbd.py#L93)
 
 <details>
@@ -625,6 +649,7 @@ def stop_autosync(self):
 @staticmethod
 def sync(self)
 ```
+
 [`_rsruntime/util/fbd.py@83:87`](/_rsruntime/util/fbd.py#L83)
 
 <details>
@@ -646,6 +671,7 @@ def sync(self):
 @staticmethod
 def values(self, start_key: Key) -> Generator[[Deserialized], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@216:219`](/_rsruntime/util/fbd.py#L216)
 
 <details>
@@ -674,6 +700,7 @@ def writeback(...)
     clean: bool = True
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@106:112`](/_rsruntime/util/fbd.py#L106)
 
 <details>
@@ -697,6 +724,7 @@ def writeback(self, topkey: str, *, only_if_dirty: bool = True, clean: bool = Tr
 @staticmethod
 def writeback_dirty(self)
 ```
+
 [`_rsruntime/util/fbd.py@102:105`](/_rsruntime/util/fbd.py#L102)
 
 <details>
@@ -714,7 +742,7 @@ def writeback_dirty(self):
 
 ## `JSONBackedDict` (`RunServer.Util.JSONBackedDict` | `RS.U.JSONBackedDict`)
 [`_rsruntime/util/fbd.py`](/_rsruntime/util/fbd.py "Source")  
-[Standalone doc: parts/RunServer/Util/JSONBackedDict.md](./parts/RunServer/Util/JSONBackedDict.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.JSONBackedDict.md](RunServer.Util.JSONBackedDict.md)  
 > A FileBackedDict implementation that uses JSON as a backend
 
 ### bettergetter(...)
@@ -730,6 +758,7 @@ def bettergetter(...) -> Deserialized | Any
     set_default: bool = True
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@137:153`](/_rsruntime/util/fbd.py#L137)
 
 <details>
@@ -756,9 +785,9 @@ def bettergetter(self, key: Key, default: typing.ForwardRef('FileBackedDict.Beha
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then:
->> if default is Behavior.RAISE: raises KeyError
+>> if default is Behavior.RAISE: raises KeyError  
 >> otherwise: returns default, and if set_default is truthy then sets the key to default
 
 ### contains(...)
@@ -766,6 +795,7 @@ def bettergetter(self, key: Key, default: typing.ForwardRef('FileBackedDict.Beha
 @staticmethod
 def contains(self, key: Key, _tree: MutableMapping | None = None) -> bool
 ```
+
 [`_rsruntime/util/fbd.py@188:194`](/_rsruntime/util/fbd.py#L188)
 
 <details>
@@ -797,6 +827,7 @@ def get(...) -> Deserialized
     _tree: MutableMapping | None = None
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@160:175`](/_rsruntime/util/fbd.py#L160)
 
 <details>
@@ -822,7 +853,7 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then raises KeyError if default is Behavior.RAISE, otherwise returns default
 
 ### get(...)
@@ -838,6 +869,7 @@ def get(...) -> Deserialized
     _tree: MutableMapping | None = None
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@160:175`](/_rsruntime/util/fbd.py#L160)
 
 <details>
@@ -863,7 +895,7 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then raises KeyError if default is Behavior.RAISE, otherwise returns default
 
 ### is_autosyncing(...)
@@ -871,6 +903,7 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 @staticmethod
 def is_autosyncing(self) -> bool
 ```
+
 [`_rsruntime/util/fbd.py@97:100`](/_rsruntime/util/fbd.py#L97)
 
 <details>
@@ -891,6 +924,7 @@ def is_autosyncing(self) -> bool:
 @staticmethod
 def items_full(self, start_key: Key, key_join: bool = True) -> Generator[tuple[str | tuple[str, ...], Deserialized], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@197:200`](/_rsruntime/util/fbd.py#L197)
 
 <details>
@@ -911,6 +945,7 @@ def items_full(self, start_key: Key, key_join: bool = True) -> typing.Generator[
 @staticmethod
 def items_short(self, start_key: Key)
 ```
+
 [`_rsruntime/util/fbd.py@201:204`](/_rsruntime/util/fbd.py#L201)
 
 <details>
@@ -931,6 +966,7 @@ def items_short(self, start_key: Key):
 @classmethod
 def key(key: Key, top_level: bool = False) -> tuple[str, Ellipsis]
 ```
+
 [`_rsruntime/util/fbd.py@65:78`](/_rsruntime/util/fbd.py#L65)
 
 <details>
@@ -961,6 +997,7 @@ def key(cls, key: Key, *, top_level: bool = False) -> tuple[str, ...]: # key key
 @staticmethod
 def keys(self, start_key: Key | None = None, key_join: bool = True) -> Generator[str | tuple[str, ...], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@205:214`](/_rsruntime/util/fbd.py#L205)
 
 <details>
@@ -987,6 +1024,7 @@ def keys(self, start_key: Key | None = None, key_join: bool = True) -> typing.Ge
 @staticmethod
 def path_from_topkey(self, topkey: str)
 ```
+
 [`_rsruntime/util/fbd.py@79:81`](/_rsruntime/util/fbd.py#L79)
 
 <details>
@@ -1006,6 +1044,7 @@ def path_from_topkey(self, topkey: str):
 @staticmethod
 def readin(self, topkey: str)
 ```
+
 [`_rsruntime/util/fbd.py@127:132`](/_rsruntime/util/fbd.py#L127)
 
 <details>
@@ -1028,6 +1067,7 @@ def readin(self, topkey: str):
 @staticmethod
 def readin_modified(self)
 ```
+
 [`_rsruntime/util/fbd.py@116:126`](/_rsruntime/util/fbd.py#L116)
 
 <details>
@@ -1063,6 +1103,7 @@ def setitem(...)
     _tree: MutableMapping | None = None
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@178:185`](/_rsruntime/util/fbd.py#L178)
 
 <details>
@@ -1087,6 +1128,7 @@ def setitem(self, key: Key, val: Serializable, *, _tree: MutableMapping | None =
 @staticmethod
 def sort(self, by: Callable(tuple[str, Ellipsis]) -> Any = <lambda>)
 ```
+
 [`_rsruntime/util/fbd.py@374:378`](/_rsruntime/util/fbd.py#L374)
 
 <details>
@@ -1108,6 +1150,7 @@ def sort(self, by: typing.Callable[[tuple[str, ...]], typing.Any] = lambda k: k)
 @staticmethod
 def start_autosync(self)
 ```
+
 [`_rsruntime/util/fbd.py@89:92`](/_rsruntime/util/fbd.py#L89)
 
 <details>
@@ -1128,6 +1171,7 @@ def start_autosync(self):
 @staticmethod
 def stop_autosync(self)
 ```
+
 [`_rsruntime/util/fbd.py@93:96`](/_rsruntime/util/fbd.py#L93)
 
 <details>
@@ -1148,6 +1192,7 @@ def stop_autosync(self):
 @staticmethod
 def sync(self)
 ```
+
 [`_rsruntime/util/fbd.py@83:87`](/_rsruntime/util/fbd.py#L83)
 
 <details>
@@ -1169,6 +1214,7 @@ def sync(self):
 @staticmethod
 def values(self, start_key: Key) -> Generator[[Deserialized], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@216:219`](/_rsruntime/util/fbd.py#L216)
 
 <details>
@@ -1197,6 +1243,7 @@ def writeback(...)
     clean: bool = True
 ```
 </details>
+
 [`_rsruntime/util/fbd.py@106:112`](/_rsruntime/util/fbd.py#L106)
 
 <details>
@@ -1220,6 +1267,7 @@ def writeback(self, topkey: str, *, only_if_dirty: bool = True, clean: bool = Tr
 @staticmethod
 def writeback_dirty(self)
 ```
+
 [`_rsruntime/util/fbd.py@102:105`](/_rsruntime/util/fbd.py#L102)
 
 <details>
@@ -1237,25 +1285,25 @@ def writeback_dirty(self):
 
 ## `Locker` (`RunServer.Util.Locker` | `RS.U.Locker`)
 ###  OR `locked_resource` (`RunServer.Util.locked_resource` | `RS.U.locked_resource`)
-[Standalone doc: parts/RunServer/Util/Locker.md](./parts/RunServer/Util/Locker.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.Locker.md](RunServer.Util.Locker.md)  
 
 ### `LockedResource` (`RunServer.Util.Locker.LockedResource` | `RS.U.Locker.LockedResource`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/LockedResource.md](./parts/RunServer/Util/Locker/LockedResource.md)  
-> Adds a "lock" parameter to class instances (and slots!)
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.LockedResource.md](RunServer.Util.Locker.LockedResource.md)  
+> Adds a "lock" parameter to class instances (and slots!)  
 > This should be used in tandem with the @locked decorator:
 >> class DemoLocked(LockedResource): # note subclass
 >>> def __init__(self):
->>>> super().__init__() # note super init, needed to setup .lock
+>>>> super().__init__() # note super init, needed to setup .lock  
 >>>> print("initialized!")
->>> @locked # note decorator
+>>> @locked # note decorator  
 >>> def test_lock(self):
 >>>> print("lock acquired!")
 
 ### `basic` (`RunServer.Util.Locker.basic` | `RS.U.Locker.basic`)
 ####  OR `b` (`RunServer.Util.Locker.b` | `RS.U.Locker.b`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/basic.md](./parts/RunServer/Util/Locker/basic.md)  
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.basic.md](RunServer.Util.Locker.basic.md)  
 > basic(LockedResource, LR, locked, lockd)
 
 #### locked(...)
@@ -1263,6 +1311,7 @@ def writeback_dirty(self):
 @staticmethod
 def locked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@76:92`](/_rsruntime/util/locked_resource.py#L76)
 
 <details>
@@ -1289,13 +1338,13 @@ def locked(func: typing.Callable):
 ```
 </details>
 
-> Waits to acquire the method's self's .lock attribute (uses "with")
+> Waits to acquire the method's self's .lock attribute (uses "with")  
 > This should be used in tandem with the LockedResource superclass:
 >> class DemoLocked(LockedResource): # note subclass
 >>> def __init__(self):
->>>> super().__init__() # note super init, needed to setup .lock
+>>>> super().__init__() # note super init, needed to setup .lock  
 >>>> print("initialized!")
->>> @locked # note decorator
+>>> @locked # note decorator  
 >>> def test_lock(self):
 >>>> print("lock acquired!")
 
@@ -1304,6 +1353,7 @@ def locked(func: typing.Callable):
 @staticmethod
 def locked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@76:92`](/_rsruntime/util/locked_resource.py#L76)
 
 <details>
@@ -1330,19 +1380,19 @@ def locked(func: typing.Callable):
 ```
 </details>
 
-> Waits to acquire the method's self's .lock attribute (uses "with")
+> Waits to acquire the method's self's .lock attribute (uses "with")  
 > This should be used in tandem with the LockedResource superclass:
 >> class DemoLocked(LockedResource): # note subclass
 >>> def __init__(self):
->>>> super().__init__() # note super init, needed to setup .lock
+>>>> super().__init__() # note super init, needed to setup .lock  
 >>>> print("initialized!")
->>> @locked # note decorator
+>>> @locked # note decorator  
 >>> def test_lock(self):
 >>>> print("lock acquired!")
 
 ### `cls` (`RunServer.Util.Locker.cls` | `RS.U.Locker.cls`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/cls.md](./parts/RunServer/Util/Locker/cls.md)  
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.cls.md](RunServer.Util.Locker.cls.md)  
 > cls(LockedClass, LC, classlocked, clslockd, iclasslocked, iclslockd)
 
 #### LockedClass(...)
@@ -1350,20 +1400,21 @@ def locked(func: typing.Callable):
 @staticmethod
 def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING: bool = False)
 ```
+
 [`_rsruntime/util/locked_resource.py@52:74`](/_rsruntime/util/locked_resource.py#L52)
-> Adds a "classlock" class variable
+> Adds a "classlock" class variable  
 > This should be used in tandem with either the @classlocked or @iclasslocked decorators
 >> see help(classlockd) or help(iclasslocked) for real demo code
 > Note that, unless you pass I_KNOW_WHAT_IM_DOING=True, lock_class is instantiated immediately in order to check if it is an instance of AbstractContextManager
->> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())
->> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions
+>> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())  
+>> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions  
 >> I_KNOW_WHAT_IM_DOING=True disables both the immediate instantiation of lock_class, the isinstance check, and the warning
-> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)
+> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)  
 > Short demo code:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked: ...
 > or, to use a custom lock:
->> @LockedClass(threading.Semaphore)
+>> @LockedClass(threading.Semaphore)  
 >> class CustomLocked: ...
 
 #### LockedClass(...)
@@ -1371,20 +1422,21 @@ def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING
 @staticmethod
 def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING: bool = False)
 ```
+
 [`_rsruntime/util/locked_resource.py@52:74`](/_rsruntime/util/locked_resource.py#L52)
-> Adds a "classlock" class variable
+> Adds a "classlock" class variable  
 > This should be used in tandem with either the @classlocked or @iclasslocked decorators
 >> see help(classlockd) or help(iclasslocked) for real demo code
 > Note that, unless you pass I_KNOW_WHAT_IM_DOING=True, lock_class is instantiated immediately in order to check if it is an instance of AbstractContextManager
->> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())
->> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions
+>> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())  
+>> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions  
 >> I_KNOW_WHAT_IM_DOING=True disables both the immediate instantiation of lock_class, the isinstance check, and the warning
-> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)
+> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)  
 > Short demo code:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked: ...
 > or, to use a custom lock:
->> @LockedClass(threading.Semaphore)
+>> @LockedClass(threading.Semaphore)  
 >> class CustomLocked: ...
 
 #### classlocked(...)
@@ -1392,17 +1444,18 @@ def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING
 @staticmethod
 def classlocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@93:112`](/_rsruntime/util/locked_resource.py#L93)
-> Similar to @locked, but uses cls's .classlock attribute
-> Does NOT imply classmethod (use @iclasslocked if you want to do that)
+> Similar to @locked, but uses cls's .classlock attribute  
+> Does NOT imply classmethod (use @iclasslocked if you want to do that)  
 > Meant to be used with the @LockedClass class decorator:
->> @LockedClass
+>> @LockedClass  
 >> class DemoLockedClass:
->>> @classmethod # note: @classmethod BEFORE @classlocked
->>> @classlocked # could both be replaced by a single @iclasslocked
+>>> @classmethod # note: @classmethod BEFORE @classlocked  
+>>> @classlocked # could both be replaced by a single @iclasslocked  
 >>> def test_lock(cls):
 >>>> print("class lock acquired!")
->>> @classlocked
+>>> @classlocked  
 >>> def test_lock_2(self):
 >>>> print("class lock acquired on non-classmethod!")
 
@@ -1411,17 +1464,18 @@ def classlocked(func: Callable)
 @staticmethod
 def classlocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@93:112`](/_rsruntime/util/locked_resource.py#L93)
-> Similar to @locked, but uses cls's .classlock attribute
-> Does NOT imply classmethod (use @iclasslocked if you want to do that)
+> Similar to @locked, but uses cls's .classlock attribute  
+> Does NOT imply classmethod (use @iclasslocked if you want to do that)  
 > Meant to be used with the @LockedClass class decorator:
->> @LockedClass
+>> @LockedClass  
 >> class DemoLockedClass:
->>> @classmethod # note: @classmethod BEFORE @classlocked
->>> @classlocked # could both be replaced by a single @iclasslocked
+>>> @classmethod # note: @classmethod BEFORE @classlocked  
+>>> @classlocked # could both be replaced by a single @iclasslocked  
 >>> def test_lock(cls):
 >>>> print("class lock acquired!")
->>> @classlocked
+>>> @classlocked  
 >>> def test_lock_2(self):
 >>>> print("class lock acquired on non-classmethod!")
 
@@ -1430,6 +1484,7 @@ def classlocked(func: Callable)
 @staticmethod
 def iclasslocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@113:123`](/_rsruntime/util/locked_resource.py#L113)
 
 <details>
@@ -1450,11 +1505,11 @@ def iclasslocked(func: typing.Callable):
 ```
 </details>
 
-> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod
+> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod  
 > Meant to be used with @LockedClass:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked:
->>> @iclasslocked
+>>> @iclasslocked  
 >>> def classlocked_classmethod(cls):
 >>>> print("class lock acquired!")
 
@@ -1463,6 +1518,7 @@ def iclasslocked(func: typing.Callable):
 @staticmethod
 def iclasslocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@113:123`](/_rsruntime/util/locked_resource.py#L113)
 
 <details>
@@ -1483,17 +1539,17 @@ def iclasslocked(func: typing.Callable):
 ```
 </details>
 
-> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod
+> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod  
 > Meant to be used with @LockedClass:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked:
->>> @iclasslocked
+>>> @iclasslocked  
 >>> def classlocked_classmethod(cls):
 >>>> print("class lock acquired!")
 
 ### `cls_decors` (`RunServer.Util.Locker.cls_decors` | `RS.U.Locker.cls_decors`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/cls_decors.md](./parts/RunServer/Util/Locker/cls_decors.md)  
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.cls_decors.md](RunServer.Util.Locker.cls_decors.md)  
 > cls_decors(LockedClass, LC)
 
 #### LockedClass(...)
@@ -1501,20 +1557,21 @@ def iclasslocked(func: typing.Callable):
 @staticmethod
 def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING: bool = False)
 ```
+
 [`_rsruntime/util/locked_resource.py@52:74`](/_rsruntime/util/locked_resource.py#L52)
-> Adds a "classlock" class variable
+> Adds a "classlock" class variable  
 > This should be used in tandem with either the @classlocked or @iclasslocked decorators
 >> see help(classlockd) or help(iclasslocked) for real demo code
 > Note that, unless you pass I_KNOW_WHAT_IM_DOING=True, lock_class is instantiated immediately in order to check if it is an instance of AbstractContextManager
->> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())
->> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions
+>> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())  
+>> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions  
 >> I_KNOW_WHAT_IM_DOING=True disables both the immediate instantiation of lock_class, the isinstance check, and the warning
-> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)
+> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)  
 > Short demo code:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked: ...
 > or, to use a custom lock:
->> @LockedClass(threading.Semaphore)
+>> @LockedClass(threading.Semaphore)  
 >> class CustomLocked: ...
 
 #### LockedClass(...)
@@ -1522,25 +1579,26 @@ def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING
 @staticmethod
 def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING: bool = False)
 ```
+
 [`_rsruntime/util/locked_resource.py@52:74`](/_rsruntime/util/locked_resource.py#L52)
-> Adds a "classlock" class variable
+> Adds a "classlock" class variable  
 > This should be used in tandem with either the @classlocked or @iclasslocked decorators
 >> see help(classlockd) or help(iclasslocked) for real demo code
 > Note that, unless you pass I_KNOW_WHAT_IM_DOING=True, lock_class is instantiated immediately in order to check if it is an instance of AbstractContextManager
->> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())
->> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions
+>> This is to try to help emit a warning if LockedClass is used on a user class without being called (@LockedClass instead of @LockedClass())  
+>> The lock_class must be instantiated to check, as threading.RLock and threading.Lock are actually functions  
 >> I_KNOW_WHAT_IM_DOING=True disables both the immediate instantiation of lock_class, the isinstance check, and the warning
-> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)
+> lock_class is the type of lock (or really any context manager will do) to use (defaults to RLock)  
 > Short demo code:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked: ...
 > or, to use a custom lock:
->> @LockedClass(threading.Semaphore)
+>> @LockedClass(threading.Semaphore)  
 >> class CustomLocked: ...
 
 ### `etc` (`RunServer.Util.Locker.etc` | `RS.U.Locker.etc`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/etc.md](./parts/RunServer/Util/Locker/etc.md)  
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.etc.md](RunServer.Util.Locker.etc.md)  
 > etc(locked_by, lockdby)
 
 #### locked_by(...)
@@ -1548,6 +1606,7 @@ def LockedClass(lock_class: AbstractContextManager = RLock, I_KNOW_WHAT_IM_DOING
 @staticmethod
 def locked_by(lock: AbstractContextManager)
 ```
+
 [`_rsruntime/util/locked_resource.py@125:132`](/_rsruntime/util/locked_resource.py#L125)
 
 <details>
@@ -1572,6 +1631,7 @@ def locked_by(lock: AbstractContextManager):
 @staticmethod
 def locked_by(lock: AbstractContextManager)
 ```
+
 [`_rsruntime/util/locked_resource.py@125:132`](/_rsruntime/util/locked_resource.py#L125)
 
 <details>
@@ -1593,7 +1653,7 @@ def locked_by(lock: AbstractContextManager):
 
 ### `func_decors` (`RunServer.Util.Locker.func_decors` | `RS.U.Locker.func_decors`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/func_decors.md](./parts/RunServer/Util/Locker/func_decors.md)  
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.func_decors.md](RunServer.Util.Locker.func_decors.md)  
 > func_decors(locked, lockd, classlocked, clslockd, iclasslocked, iclslockd, locked_by, lockdby)
 
 #### classlocked(...)
@@ -1601,17 +1661,18 @@ def locked_by(lock: AbstractContextManager):
 @staticmethod
 def classlocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@93:112`](/_rsruntime/util/locked_resource.py#L93)
-> Similar to @locked, but uses cls's .classlock attribute
-> Does NOT imply classmethod (use @iclasslocked if you want to do that)
+> Similar to @locked, but uses cls's .classlock attribute  
+> Does NOT imply classmethod (use @iclasslocked if you want to do that)  
 > Meant to be used with the @LockedClass class decorator:
->> @LockedClass
+>> @LockedClass  
 >> class DemoLockedClass:
->>> @classmethod # note: @classmethod BEFORE @classlocked
->>> @classlocked # could both be replaced by a single @iclasslocked
+>>> @classmethod # note: @classmethod BEFORE @classlocked  
+>>> @classlocked # could both be replaced by a single @iclasslocked  
 >>> def test_lock(cls):
 >>>> print("class lock acquired!")
->>> @classlocked
+>>> @classlocked  
 >>> def test_lock_2(self):
 >>>> print("class lock acquired on non-classmethod!")
 
@@ -1620,17 +1681,18 @@ def classlocked(func: Callable)
 @staticmethod
 def classlocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@93:112`](/_rsruntime/util/locked_resource.py#L93)
-> Similar to @locked, but uses cls's .classlock attribute
-> Does NOT imply classmethod (use @iclasslocked if you want to do that)
+> Similar to @locked, but uses cls's .classlock attribute  
+> Does NOT imply classmethod (use @iclasslocked if you want to do that)  
 > Meant to be used with the @LockedClass class decorator:
->> @LockedClass
+>> @LockedClass  
 >> class DemoLockedClass:
->>> @classmethod # note: @classmethod BEFORE @classlocked
->>> @classlocked # could both be replaced by a single @iclasslocked
+>>> @classmethod # note: @classmethod BEFORE @classlocked  
+>>> @classlocked # could both be replaced by a single @iclasslocked  
 >>> def test_lock(cls):
 >>>> print("class lock acquired!")
->>> @classlocked
+>>> @classlocked  
 >>> def test_lock_2(self):
 >>>> print("class lock acquired on non-classmethod!")
 
@@ -1639,6 +1701,7 @@ def classlocked(func: Callable)
 @staticmethod
 def iclasslocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@113:123`](/_rsruntime/util/locked_resource.py#L113)
 
 <details>
@@ -1659,11 +1722,11 @@ def iclasslocked(func: typing.Callable):
 ```
 </details>
 
-> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod
+> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod  
 > Meant to be used with @LockedClass:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked:
->>> @iclasslocked
+>>> @iclasslocked  
 >>> def classlocked_classmethod(cls):
 >>>> print("class lock acquired!")
 
@@ -1672,6 +1735,7 @@ def iclasslocked(func: typing.Callable):
 @staticmethod
 def iclasslocked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@113:123`](/_rsruntime/util/locked_resource.py#L113)
 
 <details>
@@ -1692,11 +1756,11 @@ def iclasslocked(func: typing.Callable):
 ```
 </details>
 
-> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod
+> Is the same as @classlocked (it even calls it), but also wraps the method in classmethod  
 > Meant to be used with @LockedClass:
->> @LockedClass()
+>> @LockedClass()  
 >> class Locked:
->>> @iclasslocked
+>>> @iclasslocked  
 >>> def classlocked_classmethod(cls):
 >>>> print("class lock acquired!")
 
@@ -1705,6 +1769,7 @@ def iclasslocked(func: typing.Callable):
 @staticmethod
 def locked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@76:92`](/_rsruntime/util/locked_resource.py#L76)
 
 <details>
@@ -1731,13 +1796,13 @@ def locked(func: typing.Callable):
 ```
 </details>
 
-> Waits to acquire the method's self's .lock attribute (uses "with")
+> Waits to acquire the method's self's .lock attribute (uses "with")  
 > This should be used in tandem with the LockedResource superclass:
 >> class DemoLocked(LockedResource): # note subclass
 >>> def __init__(self):
->>>> super().__init__() # note super init, needed to setup .lock
+>>>> super().__init__() # note super init, needed to setup .lock  
 >>>> print("initialized!")
->>> @locked # note decorator
+>>> @locked # note decorator  
 >>> def test_lock(self):
 >>>> print("lock acquired!")
 
@@ -1746,6 +1811,7 @@ def locked(func: typing.Callable):
 @staticmethod
 def locked(func: Callable)
 ```
+
 [`_rsruntime/util/locked_resource.py@76:92`](/_rsruntime/util/locked_resource.py#L76)
 
 <details>
@@ -1772,13 +1838,13 @@ def locked(func: typing.Callable):
 ```
 </details>
 
-> Waits to acquire the method's self's .lock attribute (uses "with")
+> Waits to acquire the method's self's .lock attribute (uses "with")  
 > This should be used in tandem with the LockedResource superclass:
 >> class DemoLocked(LockedResource): # note subclass
 >>> def __init__(self):
->>>> super().__init__() # note super init, needed to setup .lock
+>>>> super().__init__() # note super init, needed to setup .lock  
 >>>> print("initialized!")
->>> @locked # note decorator
+>>> @locked # note decorator  
 >>> def test_lock(self):
 >>>> print("lock acquired!")
 
@@ -1787,6 +1853,7 @@ def locked(func: typing.Callable):
 @staticmethod
 def locked_by(lock: AbstractContextManager)
 ```
+
 [`_rsruntime/util/locked_resource.py@125:132`](/_rsruntime/util/locked_resource.py#L125)
 
 <details>
@@ -1811,6 +1878,7 @@ def locked_by(lock: AbstractContextManager):
 @staticmethod
 def locked_by(lock: AbstractContextManager)
 ```
+
 [`_rsruntime/util/locked_resource.py@125:132`](/_rsruntime/util/locked_resource.py#L125)
 
 <details>
@@ -1832,25 +1900,25 @@ def locked_by(lock: AbstractContextManager):
 
 ### `locked` (`RunServer.Util.Locker.locked` | `RS.U.Locker.locked`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/locked.md](./parts/RunServer/Util/Locker/locked.md)  
-> Waits to acquire the method's self's .lock attribute (uses "with")
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.locked.md](RunServer.Util.Locker.locked.md)  
+> Waits to acquire the method's self's .lock attribute (uses "with")  
 > This should be used in tandem with the LockedResource superclass:
 >> class DemoLocked(LockedResource): # note subclass
 >>> def __init__(self):
->>>> super().__init__() # note super init, needed to setup .lock
+>>>> super().__init__() # note super init, needed to setup .lock  
 >>>> print("initialized!")
->>> @locked # note decorator
+>>> @locked # note decorator  
 >>> def test_lock(self):
 >>>> print("lock acquired!")
 
 ### `superclasses` (`RunServer.Util.Locker.superclasses` | `RS.U.Locker.superclasses`)
 [`_rsruntime/util/locked_resource.py`](/_rsruntime/util/locked_resource.py "Source")  
-[Standalone doc: parts/RunServer/Util/Locker/superclasses.md](./parts/RunServer/Util/Locker/superclasses.md)  
+[Standalone doc: parts/RunServer/Util/Locker/RunServer.Util.Locker.superclasses.md](RunServer.Util.Locker.superclasses.md)  
 > superclasses(LockedResource, LR)
 
 ## `PerfCounter` (`RunServer.Util.PerfCounter` | `RS.U.PerfCounter`)
 [`_rsruntime/util/perfcounter.py`](/_rsruntime/util/perfcounter.py "Source")  
-[Standalone doc: parts/RunServer/Util/PerfCounter.md](./parts/RunServer/Util/PerfCounter.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.PerfCounter.md](RunServer.Util.PerfCounter.md)  
 > Provides an object-oriented (because why not) way to use (and format) time.perf_counter
 
 ### fromhex(...)
@@ -1858,16 +1926,16 @@ def locked_by(lock: AbstractContextManager):
 @classmethod
 def fromhex(string)
 ```
-> Create a floating-point number from a hexadecimal string.
-> 
-> >>> float.fromhex('0x1.ffffp10')
-> 2047.984375
-> >>> float.fromhex('-0x1p-1074')
+> Create a floating-point number from a hexadecimal string.  
+>   
+> >>> float.fromhex('0x1.ffffp10')  
+> 2047.984375  
+> >>> float.fromhex('-0x1p-1074')  
 > -5e-324
 
 ## `TimedLoadDebug` (`RunServer.Util.TimedLoadDebug` | `RS.U.TimedLoadDebug`)
 [`_rsruntime/util/timed_load_debug.py`](/_rsruntime/util/timed_load_debug.py "Source")  
-[Standalone doc: parts/RunServer/Util/TimedLoadDebug.md](./parts/RunServer/Util/TimedLoadDebug.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.TimedLoadDebug.md](RunServer.Util.TimedLoadDebug.md)  
 > Helper class for debugging time spent doing things
 
 ### final(...)
@@ -1875,6 +1943,7 @@ def fromhex(string)
 @staticmethod
 def final(self)
 ```
+
 [`_rsruntime/util/timed_load_debug.py@27:29`](/_rsruntime/util/timed_load_debug.py#L27)
 
 <details>
@@ -1894,6 +1963,7 @@ def final(self):
 @classmethod
 def foreach(logfunc: Callable(str), each: tuple[tuple[str, Callable], Ellipsis], tld_args)
 ```
+
 [`_rsruntime/util/timed_load_debug.py@40:45`](/_rsruntime/util/timed_load_debug.py#L40)
 
 <details>
@@ -1916,6 +1986,7 @@ def foreach(cls, logfunc: typing.Callable[[str], None], *each: tuple[tuple[str, 
 @staticmethod
 def ienter(self)
 ```
+
 [`_rsruntime/util/timed_load_debug.py@30:32`](/_rsruntime/util/timed_load_debug.py#L30)
 
 <details>
@@ -1943,6 +2014,7 @@ def iexit(...)
     traceback: traceback
 ```
 </details>
+
 [`_rsruntime/util/timed_load_debug.py@34:37`](/_rsruntime/util/timed_load_debug.py#L34)
 
 <details>
@@ -1960,13 +2032,14 @@ def iexit(self, exc_type: type | None, exc_value: typing.Any | None, traceback: 
 
 ## `Timer` (`RunServer.Util.Timer` | `RS.U.Timer`)
 [`_rsruntime/util/timer.py`](/_rsruntime/util/timer.py "Source")  
-[Standalone doc: parts/RunServer/Util/Timer.md](./parts/RunServer/Util/Timer.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.Timer.md](RunServer.Util.Timer.md)  
 
 ### clear(...)
 ```python
 @staticmethod
 def clear(timer: BaseTimer) -> BaseTimer
 ```
+
 [`_rsruntime/util/timer.py@84:86`](/_rsruntime/util/timer.py#L84)
 
 <details>
@@ -1994,6 +2067,7 @@ def set_timer(...) -> Timer.BaseTimer
     activate_now: bool = True
 ```
 </details>
+
 [`_rsruntime/util/timer.py@80:83`](/_rsruntime/util/timer.py#L80)
 
 <details>
@@ -2010,34 +2084,34 @@ def set_timer(timer_type: type['Timer.BaseTimer'], func: typing.Callable, secs: 
 > <no doc>
 
 ## `fetch` (`RunServer.Util.fetch` | `RS.U.fetch`)
-[Standalone doc: parts/RunServer/Util/fetch.md](./parts/RunServer/Util/fetch.md)  
+[Standalone doc: parts/RunServer/Util/RunServer.Util.fetch.md](RunServer.Util.fetch.md)  
 
 ### `CHUNK_FETCH_ABORT` (`RunServer.Util.fetch.CHUNK_FETCH_ABORT` | `RS.U.fetch.CHUNK_FETCH_ABORT`)
-[Standalone doc: parts/RunServer/Util/fetch/CHUNK_FETCH_ABORT.md](./parts/RunServer/Util/fetch/CHUNK_FETCH_ABORT.md)  
-> The base class of the class hierarchy.
-> 
-> When called, it accepts no arguments and returns a new featureless
+[Standalone doc: parts/RunServer/Util/fetch/RunServer.Util.fetch.CHUNK_FETCH_ABORT.md](RunServer.Util.fetch.CHUNK_FETCH_ABORT.md)  
+> The base class of the class hierarchy.  
+>   
+> When called, it accepts no arguments and returns a new featureless  
 > instance that has no instance attributes and cannot be given any.
 
 ### `chunk_fetch` (`RunServer.Util.fetch.chunk_fetch` | `RS.U.fetch.chunk_fetch`)
 [`_rsruntime/util/fetch.py`](/_rsruntime/util/fetch.py "Source")  
-[Standalone doc: parts/RunServer/Util/fetch/chunk_fetch.md](./parts/RunServer/Util/fetch/chunk_fetch.md)  
-> Fetch and yield bytes from the URL in chunks of chunksize
-> Yields a Chunk object
-> If the URL is cached, and ignore_cache is false, then yields the data (as Chunk, with from_cache=True) and returns it
+[Standalone doc: parts/RunServer/Util/fetch/RunServer.Util.fetch.chunk_fetch.md](RunServer.Util.fetch.chunk_fetch.md)  
+> Fetch and yield bytes from the URL in chunks of chunksize  
+> Yields a Chunk object  
+> If the URL is cached, and ignore_cache is false, then yields the data (as Chunk, with from_cache=True) and returns it  
 > Once all data has been read and yielded, it is returned as bytes, and added to the cache if add_to_cache is true
 >> Cache is not written to if CHUNK_FETCH_ABORT is used to interrupt the download
 
 ### `fetch` (`RunServer.Util.fetch.fetch` | `RS.U.fetch.fetch`)
 [`_rsruntime/util/fetch.py`](/_rsruntime/util/fetch.py "Source")  
-[Standalone doc: parts/RunServer/Util/fetch/fetch.md](./parts/RunServer/Util/fetch/fetch.md)  
-> Fetch bytes from the URL
-> If the URL is cached, and ignore_cache is false, then returns the cached value
+[Standalone doc: parts/RunServer/Util/fetch/RunServer.Util.fetch.fetch.md](RunServer.Util.fetch.fetch.md)  
+> Fetch bytes from the URL  
+> If the URL is cached, and ignore_cache is false, then returns the cached value  
 > Otherwise, fetch the data and return it, as well as add it to the cache if add_to_cache is true
 
 ### `fetch_nocache` (`RunServer.Util.fetch.fetch_nocache` | `RS.U.fetch.fetch_nocache`)
-[Standalone doc: parts/RunServer/Util/fetch/fetch_nocache.md](./parts/RunServer/Util/fetch/fetch_nocache.md)  
-> partial(func, *args, **keywords) - new function with partial application
+[Standalone doc: parts/RunServer/Util/fetch/RunServer.Util.fetch.fetch_nocache.md](RunServer.Util.fetch.fetch_nocache.md)  
+> partial(func, *args, **keywords) - new function with partial application  
 > of the given arguments and keywords.
 
 #### fetch(...)
@@ -2053,6 +2127,7 @@ def fetch(...) -> bytes
     add_headers
 ```
 </details>
+
 [`_rsruntime/util/fetch.py@24:34`](/_rsruntime/util/fetch.py#L24)
 
 <details>
@@ -2073,37 +2148,38 @@ def fetch(url: str, *, add_to_cache: bool = True, ignore_cache: bool = False, **
 ```
 </details>
 
-> Fetch bytes from the URL
-> If the URL is cached, and ignore_cache is false, then returns the cached value
+> Fetch bytes from the URL  
+> If the URL is cached, and ignore_cache is false, then returns the cached value  
 > Otherwise, fetch the data and return it, as well as add it to the cache if add_to_cache is true
 
 ### `flush_cache` (`RunServer.Util.fetch.flush_cache` | `RS.U.fetch.flush_cache`)
 [`_rsruntime/util/fetch.py`](/_rsruntime/util/fetch.py "Source")  
-[Standalone doc: parts/RunServer/Util/fetch/flush_cache.md](./parts/RunServer/Util/fetch/flush_cache.md)  
+[Standalone doc: parts/RunServer/Util/fetch/RunServer.Util.fetch.flush_cache.md](RunServer.Util.fetch.flush_cache.md)  
 > Removes a URL entry from the cache, or everything if url is None
 
 ### `foreach_chunk_fetch` (`RunServer.Util.fetch.foreach_chunk_fetch` | `RS.U.fetch.foreach_chunk_fetch`)
 [`_rsruntime/util/fetch.py`](/_rsruntime/util/fetch.py "Source")  
-[Standalone doc: parts/RunServer/Util/fetch/foreach_chunk_fetch.md](./parts/RunServer/Util/fetch/foreach_chunk_fetch.md)  
+[Standalone doc: parts/RunServer/Util/fetch/RunServer.Util.fetch.foreach_chunk_fetch.md](RunServer.Util.fetch.foreach_chunk_fetch.md)  
 > Calls callback for each Chunk yielded by chunk_fetch, then returns the bytes
 
 
 # `Flags` (`RunServer.Flags` | `RS.F`)
-[Standalone doc: parts/RunServer/Flags.md](./parts/RunServer/Flags.md)  
-> A simple attribute-based namespace.
-> 
+[Standalone doc: parts/RunServer/RunServer.Flags.md](RunServer.Flags.md)  
+> A simple attribute-based namespace.  
+>   
 > SimpleNamespace(**kwargs)
 
 
 # `Config` (`RunServer.Config` | `RS.C`)
 [`_rsruntime/lib/rs_config.py`](/_rsruntime/lib/rs_config.py "Source")  
-[Standalone doc: parts/RunServer/Config.md](./parts/RunServer/Config.md)  
+[Standalone doc: parts/RunServer/RunServer.Config.md](RunServer.Config.md)  
 > A thin wrapper around INIBackedDict
 
 ## bettergetter(...)
 ```python
 def bettergetter(key: Key, default: ForwardRef('FileBackedDict.Behavior.RAISE') | Any = Behavior.RAISE, set_default: bool = True) -> Deserialized | Any
 ```
+
 [`_rsruntime/util/fbd.py@137:153`](/_rsruntime/util/fbd.py#L137)
 
 <details>
@@ -2130,15 +2206,16 @@ def bettergetter(self, key: Key, default: typing.ForwardRef('FileBackedDict.Beha
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then:
->> if default is Behavior.RAISE: raises KeyError
+>> if default is Behavior.RAISE: raises KeyError  
 >> otherwise: returns default, and if set_default is truthy then sets the key to default
 
 ## close()
 ```python
 def close()
 ```
+
 [`_rsruntime/lib/rs_config.py@65:68`](/_rsruntime/lib/rs_config.py#L65)
 
 <details>
@@ -2158,6 +2235,7 @@ def close(self):
 ```python
 def contains(key: Key, _tree: MutableMapping | None = None) -> bool
 ```
+
 [`_rsruntime/util/fbd.py@188:194`](/_rsruntime/util/fbd.py#L188)
 
 <details>
@@ -2180,6 +2258,7 @@ def contains(self, key: Key, *, _tree: MutableMapping | None = None) -> bool:
 ```python
 def get(key: Key, default: ForwardRef('FileBackedDict.Behavior.RAISE') | Serializable = Behavior.RAISE, _tree: MutableMapping | None = None) -> Deserialized
 ```
+
 [`_rsruntime/util/fbd.py@160:175`](/_rsruntime/util/fbd.py#L160)
 
 <details>
@@ -2205,13 +2284,14 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then raises KeyError if default is Behavior.RAISE, otherwise returns default
 
 ## get(...)
 ```python
 def get(key: Key, default: ForwardRef('FileBackedDict.Behavior.RAISE') | Serializable = Behavior.RAISE, _tree: MutableMapping | None = None) -> Deserialized
 ```
+
 [`_rsruntime/util/fbd.py@160:175`](/_rsruntime/util/fbd.py#L160)
 
 <details>
@@ -2237,13 +2317,14 @@ def get(self, key: Key, default: typing.ForwardRef('FileBackedDict.Behavior.RAIS
 ```
 </details>
 
-> Gets the value of key
+> Gets the value of key  
 > If the key is missing, then raises KeyError if default is Behavior.RAISE, otherwise returns default
 
 ## is_autosyncing()
 ```python
 def is_autosyncing() -> bool
 ```
+
 [`_rsruntime/util/fbd.py@97:100`](/_rsruntime/util/fbd.py#L97)
 
 <details>
@@ -2263,6 +2344,7 @@ def is_autosyncing(self) -> bool:
 ```python
 def items_full(start_key: Key, key_join: bool = True) -> Generator[tuple[str | tuple[str, ...], Deserialized], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@197:200`](/_rsruntime/util/fbd.py#L197)
 
 <details>
@@ -2282,6 +2364,7 @@ def items_full(self, start_key: Key, key_join: bool = True) -> typing.Generator[
 ```python
 def items_short(start_key: Key)
 ```
+
 [`_rsruntime/util/fbd.py@201:204`](/_rsruntime/util/fbd.py#L201)
 
 <details>
@@ -2302,6 +2385,7 @@ def items_short(self, start_key: Key):
 @classmethod
 def key(key: Key, top_level: bool = False) -> tuple[str, Ellipsis]
 ```
+
 [`_rsruntime/util/fbd.py@65:78`](/_rsruntime/util/fbd.py#L65)
 
 <details>
@@ -2331,6 +2415,7 @@ def key(cls, key: Key, *, top_level: bool = False) -> tuple[str, ...]: # key key
 ```python
 def keys(start_key: Key | None = None, key_join: bool = True) -> Generator[str | tuple[str, ...], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@205:214`](/_rsruntime/util/fbd.py#L205)
 
 <details>
@@ -2356,6 +2441,7 @@ def keys(self, start_key: Key | None = None, key_join: bool = True) -> typing.Ge
 ```python
 def mass_set_default(pfx: str | None = None, dict_vals: dict[str, Serializable] | None = None, values: Serializable)
 ```
+
 [`_rsruntime/lib/rs_config.py@28:64`](/_rsruntime/lib/rs_config.py#L28)
 > Sets a large amount of default values
 >> When pfx is not None, it is prepended (with a / if it doesn't already have one) to each key
@@ -2364,13 +2450,14 @@ def mass_set_default(pfx: str | None = None, dict_vals: dict[str, Serializable] 
 >>> A SyntaxWarning shall be issued upon you to remind you of your choices.
 >> If a value is in both and is not the same, a ValueError is raised
 >>> Once this has been checked, they are merged together
-> If a total of 0 values are given, an error is logged
+> If a total of 0 values are given, an error is logged  
 > Otherwise, an info is logged decribing how many keys will be set
 
 ## path_from_topkey(...)
 ```python
 def path_from_topkey(topkey: str)
 ```
+
 [`_rsruntime/util/fbd.py@79:81`](/_rsruntime/util/fbd.py#L79)
 
 <details>
@@ -2389,6 +2476,7 @@ def path_from_topkey(self, topkey: str):
 ```python
 def readin(topkey: str)
 ```
+
 [`_rsruntime/util/fbd.py@127:132`](/_rsruntime/util/fbd.py#L127)
 
 <details>
@@ -2410,6 +2498,7 @@ def readin(self, topkey: str):
 ```python
 def readin_modified()
 ```
+
 [`_rsruntime/util/fbd.py@116:126`](/_rsruntime/util/fbd.py#L116)
 
 <details>
@@ -2436,6 +2525,7 @@ def readin_modified(self):
 ```python
 def set_default(option: str | tuple[str], value: Serializable)
 ```
+
 [`_rsruntime/lib/rs_config.py@24:27`](/_rsruntime/lib/rs_config.py#L24)
 
 <details>
@@ -2455,6 +2545,7 @@ def set_default(self, option: str | tuple[str], value: INIBackedDict.__bases__[0
 ```python
 def setitem(key: Key, val: Serializable, _tree: MutableMapping | None = None)
 ```
+
 [`_rsruntime/util/fbd.py@178:185`](/_rsruntime/util/fbd.py#L178)
 
 <details>
@@ -2478,6 +2569,7 @@ def setitem(self, key: Key, val: Serializable, *, _tree: MutableMapping | None =
 ```python
 def sort(by: Callable(str | tuple[str, ...]) -> Any = <lambda>)
 ```
+
 [`_rsruntime/util/fbd.py@277:283`](/_rsruntime/util/fbd.py#L277)
 
 <details>
@@ -2500,6 +2592,7 @@ def sort(self, by: typing.Callable[[str | tuple[str, ...]], typing.Any] = lambda
 ```python
 def start_autosync()
 ```
+
 [`_rsruntime/util/fbd.py@89:92`](/_rsruntime/util/fbd.py#L89)
 
 <details>
@@ -2519,6 +2612,7 @@ def start_autosync(self):
 ```python
 def stop_autosync()
 ```
+
 [`_rsruntime/util/fbd.py@93:96`](/_rsruntime/util/fbd.py#L93)
 
 <details>
@@ -2538,6 +2632,7 @@ def stop_autosync(self):
 ```python
 def sync()
 ```
+
 [`_rsruntime/util/fbd.py@83:87`](/_rsruntime/util/fbd.py#L83)
 
 <details>
@@ -2558,6 +2653,7 @@ def sync(self):
 ```python
 def values(start_key: Key) -> Generator[[Deserialized], None, None]
 ```
+
 [`_rsruntime/util/fbd.py@216:219`](/_rsruntime/util/fbd.py#L216)
 
 <details>
@@ -2577,6 +2673,7 @@ def values(self, start_key: Key) -> typing.Generator[[Deserialized], None, None]
 ```python
 def writeback(topkey: str, only_if_dirty: bool = True, clean: bool = True)
 ```
+
 [`_rsruntime/util/fbd.py@106:112`](/_rsruntime/util/fbd.py#L106)
 
 <details>
@@ -2599,6 +2696,7 @@ def writeback(self, topkey: str, *, only_if_dirty: bool = True, clean: bool = Tr
 ```python
 def writeback_dirty()
 ```
+
 [`_rsruntime/util/fbd.py@102:105`](/_rsruntime/util/fbd.py#L102)
 
 <details>
@@ -2617,12 +2715,13 @@ def writeback_dirty(self):
 
 # `ExceptionHandlers` (`RunServer.ExceptionHandlers` | `RS.EH`)
 [`_rsruntime/lib/rs_exceptionhandlers.py`](/_rsruntime/lib/rs_exceptionhandlers.py "Source")  
-[Standalone doc: parts/RunServer/ExceptionHandlers.md](./parts/RunServer/ExceptionHandlers.md)  
+[Standalone doc: parts/RunServer/RunServer.ExceptionHandlers.md](RunServer.ExceptionHandlers.md)  
 
 ## hookin()
 ```python
 def hookin()
 ```
+
 [`_rsruntime/lib/rs_exceptionhandlers.py@38:41`](/_rsruntime/lib/rs_exceptionhandlers.py#L38)
 
 <details>
@@ -2642,6 +2741,7 @@ def hookin(self):
 ```python
 def hookout()
 ```
+
 [`_rsruntime/lib/rs_exceptionhandlers.py@46:49`](/_rsruntime/lib/rs_exceptionhandlers.py#L46)
 
 <details>
@@ -2661,6 +2761,7 @@ def hookout(self):
 ```python
 def register_exception_hook(callback: Callable(type[BaseException], typing.Any | None, traceback))
 ```
+
 [`_rsruntime/lib/rs_exceptionhandlers.py@54:55`](/_rsruntime/lib/rs_exceptionhandlers.py#L54)
 
 <details>
@@ -2678,6 +2779,7 @@ def register_exception_hook(self, callback: typing.Callable[[typing.Type[BaseExc
 ```python
 def register_thread_exception_hook(callback: Callable(_ExceptHookArgs))
 ```
+
 [`_rsruntime/lib/rs_exceptionhandlers.py@58:59`](/_rsruntime/lib/rs_exceptionhandlers.py#L58)
 
 <details>
@@ -2695,6 +2797,7 @@ def register_thread_exception_hook(self, callback: typing.Callable[[threading.Ex
 ```python
 def register_unraisable_hook(callback: Callable(ForwardRef('UnraisableHookArgs')))
 ```
+
 [`_rsruntime/lib/rs_exceptionhandlers.py@56:57`](/_rsruntime/lib/rs_exceptionhandlers.py#L56)
 
 <details>
@@ -2711,13 +2814,14 @@ def register_unraisable_hook(self, callback: typing.Callable[['UnraisableHookArg
 
 # `MinecraftManager` (`RunServer.MinecraftManager` | `RS.MC`)
 [`_rsruntime/lib/rs_mcmgr.py`](/_rsruntime/lib/rs_mcmgr.py "Source")  
-[Standalone doc: parts/RunServer/MinecraftManager.md](./parts/RunServer/MinecraftManager.md)  
+[Standalone doc: parts/RunServer/RunServer.MinecraftManager.md](RunServer.MinecraftManager.md)  
 
 ## init2()
 ```python
 def init2()
 ```
-[`_rsruntime/lib/rs_mcmgr.py@35:51`](/_rsruntime/lib/rs_mcmgr.py#L35)
+
+[`_rsruntime/lib/rs_mcmgr.py@34:50`](/_rsruntime/lib/rs_mcmgr.py#L34)
 
 <details>
 <summary>Source Code</summary>
@@ -2749,14 +2853,16 @@ def init2(self):
 ```python
 def install_update() -> bool
 ```
-[`_rsruntime/lib/rs_mcmgr.py@77:96`](/_rsruntime/lib/rs_mcmgr.py#L77)
+
+[`_rsruntime/lib/rs_mcmgr.py@76:95`](/_rsruntime/lib/rs_mcmgr.py#L76)
 > <no doc>
 
 ## setup_manifest()
 ```python
 def setup_manifest() -> VersionsType
 ```
-[`_rsruntime/lib/rs_mcmgr.py@53:66`](/_rsruntime/lib/rs_mcmgr.py#L53)
+
+[`_rsruntime/lib/rs_mcmgr.py@52:65`](/_rsruntime/lib/rs_mcmgr.py#L52)
 
 <details>
 <summary>Source Code</summary>
@@ -2786,7 +2892,8 @@ def setup_manifest(self) -> 'VersionsType':
 ```python
 def verify_update(data: bytes, target_hash: str, target_size: int) -> bool
 ```
-[`_rsruntime/lib/rs_mcmgr.py@97:113`](/_rsruntime/lib/rs_mcmgr.py#L97)
+
+[`_rsruntime/lib/rs_mcmgr.py@96:112`](/_rsruntime/lib/rs_mcmgr.py#L96)
 
 <details>
 <summary>Source Code</summary>
@@ -2817,12 +2924,13 @@ def verify_update(self, data: bytes, target_hash: str, target_size: int) -> bool
 
 # `MCLang` (`RunServer.MCLang` | `RS.L`)
 [`_rsruntime/lib/rs_lineparser.py`](/_rsruntime/lib/rs_lineparser.py "Source")  
-[Standalone doc: parts/RunServer/MCLang.md](./parts/RunServer/MCLang.md)  
+[Standalone doc: parts/RunServer/RunServer.MCLang.md](RunServer.MCLang.md)  
 
 ## extract_lang()
 ```python
 def extract_lang() -> dict[str, str]
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@77:96`](/_rsruntime/lib/rs_lineparser.py#L77)
 > Extracts the language file from a server JAR file, sets and returns self.lang
 
@@ -2830,6 +2938,7 @@ def extract_lang() -> dict[str, str]
 ```python
 def init2()
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@30:31`](/_rsruntime/lib/rs_lineparser.py#L30)
 
 <details>
@@ -2847,6 +2956,7 @@ def init2(self):
 ```python
 def lang_to_pattern(lang: str, group_names: tuple[str, ...] | None = None, prefix_suffix: str = '^{}$') -> Pattern
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@41:75`](/_rsruntime/lib/rs_lineparser.py#L41)
 > <no doc>
 
@@ -2854,6 +2964,7 @@ def lang_to_pattern(lang: str, group_names: tuple[str, ...] | None = None, prefi
 ```python
 def strip_prefix(line: str) -> tuple[tuple[re.Match, time.struct_time] | None, str]
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@35:39`](/_rsruntime/lib/rs_lineparser.py#L35)
 
 <details>
@@ -2873,12 +2984,13 @@ def strip_prefix(self, line: str) -> tuple[tuple[re.Match, time.struct_time] | N
 
 # `LineParser` (`RunServer.LineParser` | `RS.LP`)
 [`_rsruntime/lib/rs_lineparser.py`](/_rsruntime/lib/rs_lineparser.py "Source")  
-[Standalone doc: parts/RunServer/LineParser.md](./parts/RunServer/LineParser.md)  
+[Standalone doc: parts/RunServer/RunServer.LineParser.md](RunServer.LineParser.md)  
 
 ## handle_line(...)
 ```python
 def handle_line(line: str)
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@121:126`](/_rsruntime/lib/rs_lineparser.py#L121)
 
 <details>
@@ -2900,6 +3012,7 @@ def handle_line(self, line: str):
 ```python
 def init2()
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@106:107`](/_rsruntime/lib/rs_lineparser.py#L106)
 
 <details>
@@ -2917,6 +3030,7 @@ def init2(self):
 ```python
 def register_callback(patt: Pattern, callback: Callable(Match, Match, struct_time) | Callable(Match), with_prefix: bool = True)
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@108:114`](/_rsruntime/lib/rs_lineparser.py#L108)
 
 <details>
@@ -2933,14 +3047,15 @@ def register_callback(self, patt: re.Pattern, callback: typing.Callable[[re.Matc
 ```
 </details>
 
-> Registers a callback
-> If keep_prefix, then lines that have the prefix are passed. callback should have the signature: `callback(match: re.Match, prefix: re.Match, t: time.struct_time)`
+> Registers a callback  
+> If keep_prefix, then lines that have the prefix are passed. callback should have the signature: `callback(match: re.Match, prefix: re.Match, t: time.struct_time)`  
 > Otherwise, lines that don't have a prefix are passed; the callback should have the signature: `callback(match: re.Match)`
 
 ## register_chat_callback(...)
 ```python
 def register_chat_callback(callback: Callable(ForwardRef('RS.UM.User'), str, bool))
 ```
+
 [`_rsruntime/lib/rs_lineparser.py@115:120`](/_rsruntime/lib/rs_lineparser.py#L115)
 
 <details>
@@ -2956,18 +3071,19 @@ def register_chat_callback(self, callback: typing.Callable[[typing.ForwardRef('R
 ```
 </details>
 
-> Registers a callback for when chat is recieved
+> Registers a callback for when chat is recieved  
 > The callback should have the signature `callback(user: RS.UserManager.User, message: str, insecure: bool)`
 
 
 # `PluginManager` (`RunServer.PluginManager` | `RS.PM`)
 [`_rsruntime/lib/rs_plugins.py`](/_rsruntime/lib/rs_plugins.py "Source")  
-[Standalone doc: parts/RunServer/PluginManager.md](./parts/RunServer/PluginManager.md)  
+[Standalone doc: parts/RunServer/RunServer.PluginManager.md](RunServer.PluginManager.md)  
 
 ## early_load_plugins()
 ```python
 def early_load_plugins()
 ```
+
 [`_rsruntime/lib/rs_plugins.py@172:180`](/_rsruntime/lib/rs_plugins.py#L172)
 
 <details>
@@ -2992,6 +3108,7 @@ def early_load_plugins(self):
 ```python
 def load_plugins()
 ```
+
 [`_rsruntime/lib/rs_plugins.py@182:184`](/_rsruntime/lib/rs_plugins.py#L182)
 
 <details>
@@ -3010,6 +3127,7 @@ def load_plugins(self):
 ```python
 def restart()
 ```
+
 [`_rsruntime/lib/rs_plugins.py@213:214`](/_rsruntime/lib/rs_plugins.py#L213)
 
 <details>
@@ -3027,6 +3145,7 @@ def restart(self):
 ```python
 def start()
 ```
+
 [`_rsruntime/lib/rs_plugins.py@211:212`](/_rsruntime/lib/rs_plugins.py#L211)
 
 <details>
@@ -3043,13 +3162,14 @@ def start(self):
 
 # `ServerManager` (`RunServer.ServerManager` | `RS.SM`)
 [`_rsruntime/lib/rs_servmgr.py`](/_rsruntime/lib/rs_servmgr.py "Source")  
-[Standalone doc: parts/RunServer/ServerManager.md](./parts/RunServer/ServerManager.md)  
+[Standalone doc: parts/RunServer/RunServer.ServerManager.md](RunServer.ServerManager.md)  
 
 ## preferred_order()
 ```python
 @classmethod
 def preferred_order() -> list[type[BaseServerManager]]
 ```
+
 [`_rsruntime/lib/rs_servmgr.py@198:200`](/_rsruntime/lib/rs_servmgr.py#L198)
 
 <details>
@@ -3069,6 +3189,7 @@ def preferred_order(cls) -> list[typing.Type[BaseServerManager]]:
 @classmethod
 def register(manager_type: type[BaseServerManager])
 ```
+
 [`_rsruntime/lib/rs_servmgr.py@195:197`](/_rsruntime/lib/rs_servmgr.py#L195)
 
 <details>
@@ -3086,12 +3207,13 @@ def register(cls, manager_type: typing.Type[BaseServerManager]):
 
 # `UserManager` (`RunServer.UserManager` | `RS.UM`)
 [`_rsruntime/lib/rs_usermgr.py`](/_rsruntime/lib/rs_usermgr.py "Source")  
-[Standalone doc: parts/RunServer/UserManager.md](./parts/RunServer/UserManager.md)  
+[Standalone doc: parts/RunServer/RunServer.UserManager.md](RunServer.UserManager.md)  
 
 ## close()
 ```python
 def close()
 ```
+
 [`_rsruntime/lib/rs_usermgr.py@169:171`](/_rsruntime/lib/rs_usermgr.py#L169)
 
 <details>
@@ -3110,6 +3232,7 @@ def close(self):
 ```python
 def init2()
 ```
+
 [`_rsruntime/lib/rs_usermgr.py@147:163`](/_rsruntime/lib/rs_usermgr.py#L147)
 
 <details>
@@ -3141,7 +3264,7 @@ def init2(self):
 
 # `TellRaw` (`RunServer.TellRaw` | `RS.TR`)
 [`_rsruntime/lib/rs_userio.py`](/_rsruntime/lib/rs_userio.py "Source")  
-[Standalone doc: parts/RunServer/TellRaw.md](./parts/RunServer/TellRaw.md)  
+[Standalone doc: parts/RunServer/RunServer.TellRaw.md](RunServer.TellRaw.md)  
 > Generates a TellRaw JSON
 >> Praise be to https://www.minecraftjson.com !
 > Who doesn't want object-oriented TellRaws???
@@ -3151,6 +3274,7 @@ def init2(self):
 @staticmethod
 def ijoin(self, tellraws: tuple[Self | str | dict]) -> Generator[[typing.Self], None, None]
 ```
+
 [`_rsruntime/lib/rs_userio.py@105:109`](/_rsruntime/lib/rs_userio.py#L105)
 
 <details>
@@ -3172,6 +3296,7 @@ def ijoin(self, tellraws: tuple[typing.Self | str | dict]) -> typing.Generator[[
 @classmethod
 def itell(user: User, args, kwargs)
 ```
+
 [`_rsruntime/lib/rs_userio.py@114:117`](/_rsruntime/lib/rs_userio.py#L114)
 
 <details>
@@ -3192,6 +3317,7 @@ def itell(cls, user: UserManager.User, *args, **kwargs):
 @staticmethod
 def join(self, tellraws: tuple[Self | str | dict]) -> Self
 ```
+
 [`_rsruntime/lib/rs_userio.py@110:111`](/_rsruntime/lib/rs_userio.py#L110)
 
 <details>
@@ -3210,6 +3336,7 @@ def join(self, tellraws: tuple[typing.Self | str | dict]) -> typing.Self:
 @staticmethod
 def line_break(self, count: int = 1)
 ```
+
 [`_rsruntime/lib/rs_userio.py@99:103`](/_rsruntime/lib/rs_userio.py#L99)
 
 <details>
@@ -3231,6 +3358,7 @@ def line_break(self, count: int = 1):
 @staticmethod
 def render(self)
 ```
+
 [`_rsruntime/lib/rs_userio.py@37:38`](/_rsruntime/lib/rs_userio.py#L37)
 
 <details>
@@ -3259,16 +3387,17 @@ def text(...)
     hover_event: HoverEvent | None = None, hover_contents: None | ForwardRef('TellRaw') | tuple | dict = None
 ```
 </details>
+
 [`_rsruntime/lib/rs_userio.py@43:98`](/_rsruntime/lib/rs_userio.py#L43)
-> Appends a tellraw text to self
+> Appends a tellraw text to self  
 > text is the text to show unless type is:
->> SELECTOR, in which case text is the selector type
->> SCORE, in which case text is the name of the player
+>> SELECTOR, in which case text is the selector type  
+>> SCORE, in which case text is the name of the player  
 >> KEYBIND, in which case text is the ID of the keybind
-> fmt is the formatting to apply to the text
-> insertion is text that is entered into the user's chat-box when the text is shift-clicked
-> type should be self-explanatory
-> objective is None unless type is SCORE, in which case objective is the scoreboard objective
+> fmt is the formatting to apply to the text  
+> insertion is text that is entered into the user's chat-box when the text is shift-clicked  
+> type should be self-explanatory  
+> objective is None unless type is SCORE, in which case objective is the scoreboard objective  
 > click_event is either a ClickEvent or None for nothing
 >> click_contents is the text to use for the click_event (the URL to open, text to copy, etc.)
 > hover_event is either a HoverEvent or None for nothing
@@ -3277,12 +3406,13 @@ def text(...)
 
 # `ChatCommands` (`RunServer.ChatCommands` | `RS.CC`)
 [`_rsruntime/lib/rs_userio.py`](/_rsruntime/lib/rs_userio.py "Source")  
-[Standalone doc: parts/RunServer/ChatCommands.md](./parts/RunServer/ChatCommands.md)  
+[Standalone doc: parts/RunServer/RunServer.ChatCommands.md](RunServer.ChatCommands.md)  
 
 ## compose_command(...)
 ```python
 def compose_command(cmd: str, args: str | None) -> str
 ```
+
 [`_rsruntime/lib/rs_userio.py@328:333`](/_rsruntime/lib/rs_userio.py#L328)
 
 <details>
@@ -3312,16 +3442,18 @@ def help(...)
     force_console: bool | None = None
 ```
 </details>
+
 [`_rsruntime/lib/rs_userio.py@395:461`](/_rsruntime/lib/rs_userio.py#L395)
-> Shows help on commands or sections.
-> If on is "section", then shows help on the section specified by "section"
-> If on is a command, then shows help on that command
+> Shows help on commands or sections.  
+> If on is "section", then shows help on the section specified by "section"  
+> If on is a command, then shows help on that command  
 > If on is not supplied, then shows a list of top-level sections
 
 ## helpcmd_for(...)
 ```python
 def helpcmd_for(item: str | None = None, for_section: bool = False)
 ```
+
 [`_rsruntime/lib/rs_userio.py@468:475`](/_rsruntime/lib/rs_userio.py#L468)
 
 <details>
@@ -3345,6 +3477,7 @@ def helpcmd_for(self, item: str | None = None, for_section: bool = False):
 ```python
 def init2()
 ```
+
 [`_rsruntime/lib/rs_userio.py@297:301`](/_rsruntime/lib/rs_userio.py#L297)
 
 <details>
@@ -3365,6 +3498,7 @@ def init2(self):
 ```python
 def parse_command(line: str) -> tuple[bool, _rsruntime.lib.rs_userio.ChatCommands.ChatCommand | str, str]
 ```
+
 [`_rsruntime/lib/rs_userio.py@334:344`](/_rsruntime/lib/rs_userio.py#L334)
 
 <details>
@@ -3385,15 +3519,16 @@ def parse_command(self, line: str) -> tuple[bool, ChatCommand | str, str]:
 ```
 </details>
 
-> Returns:
-> - a (True, ChatCommand, args) tuple if the line is a ChatCommand
-> - a (False, command, args) tuple if the line matches as a ChatCommand, but the command in question hasn't been registered
+> Returns:  
+> - a (True, ChatCommand, args) tuple if the line is a ChatCommand  
+> - a (False, command, args) tuple if the line matches as a ChatCommand, but the command in question hasn't been registered  
 > - None if the line doesn't match as a ChatCommand
 
 ## register(...)
 ```python
 def register(cmd: ChatCommands.ChatCommand, aliases: set = set()) -> ChatCommands.ChatCommand
 ```
+
 [`_rsruntime/lib/rs_userio.py@367:385`](/_rsruntime/lib/rs_userio.py#L367)
 > <no doc>
 
@@ -3409,6 +3544,7 @@ def register_func(...) -> ChatCommands.ChatCommand
     help_section: str | tuple[str, ...] = ()
 ```
 </details>
+
 [`_rsruntime/lib/rs_userio.py@363:366`](/_rsruntime/lib/rs_userio.py#L363)
 
 <details>
@@ -3428,6 +3564,7 @@ def register_func(self, func: typing.Callable[[UserManager.User, ...], None], al
 ```python
 def run_command(user: User, line: str, not_secure: bool = False)
 ```
+
 [`_rsruntime/lib/rs_userio.py@345:361`](/_rsruntime/lib/rs_userio.py#L345)
 
 <details>
@@ -3458,40 +3595,40 @@ def run_command(self, user: UserManager.User, line: str, not_secure: bool = Fals
 
 
 # `Convenience` (`RunServer.Convenience` | `RS._`)
-[Standalone doc: parts/RunServer/Convenience.md](./parts/RunServer/Convenience.md)  
+[Standalone doc: parts/RunServer/RunServer.Convenience.md](RunServer.Convenience.md)  
 
 ## `command` (`RunServer.Convenience.command` | `RS._.command`)
 [`_rsruntime/lib/rs_convenience.py`](/_rsruntime/lib/rs_convenience.py "Source")  
-[Standalone doc: parts/RunServer/Convenience/command.md](./parts/RunServer/Convenience/command.md)  
+[Standalone doc: parts/RunServer/Convenience/RunServer.Convenience.command.md](RunServer.Convenience.command.md)  
 > Writes a command to the server
 >> Equivelant to RS.SM.write(line)
 
 ## `inject_line` (`RunServer.Convenience.inject_line` | `RS._.inject_line`)
 [`_rsruntime/lib/rs_convenience.py`](/_rsruntime/lib/rs_convenience.py "Source")  
-[Standalone doc: parts/RunServer/Convenience/inject_line.md](./parts/RunServer/Convenience/inject_line.md)  
+[Standalone doc: parts/RunServer/Convenience/RunServer.Convenience.inject_line.md](RunServer.Convenience.inject_line.md)  
 > Injects a line into LineParser, as if it was read from the ServerManager
 >> Equivelant to RS.LP.handle_line(line)
 
 ## `listen_chat` (`RunServer.Convenience.listen_chat` | `RS._.listen_chat`)
 [`_rsruntime/lib/rs_convenience.py`](/_rsruntime/lib/rs_convenience.py "Source")  
-[Standalone doc: parts/RunServer/Convenience/listen_chat.md](./parts/RunServer/Convenience/listen_chat.md)  
+[Standalone doc: parts/RunServer/Convenience/RunServer.Convenience.listen_chat.md](RunServer.Convenience.listen_chat.md)  
 > Registers a callback for when LineParser reads a chat message
->> The callback should have three arguments:
->> - the user (RS.UM.User object)
->> - the line (str)
+>> The callback should have three arguments:  
+>> - the user (RS.UM.User object)  
+>> - the line (str)  
 >> - if the message was "not secure" (bool)
 
 ## `say` (`RunServer.Convenience.say` | `RS._.say`)
 [`_rsruntime/lib/rs_convenience.py`](/_rsruntime/lib/rs_convenience.py "Source")  
-[Standalone doc: parts/RunServer/Convenience/say.md](./parts/RunServer/Convenience/say.md)  
+[Standalone doc: parts/RunServer/Convenience/RunServer.Convenience.say.md](RunServer.Convenience.say.md)  
 
 ## `tell` (`RunServer.Convenience.tell` | `RS._.tell`)
 [`_rsruntime/lib/rs_convenience.py`](/_rsruntime/lib/rs_convenience.py "Source")  
-[Standalone doc: parts/RunServer/Convenience/tell.md](./parts/RunServer/Convenience/tell.md)  
+[Standalone doc: parts/RunServer/Convenience/RunServer.Convenience.tell.md](RunServer.Convenience.tell.md)  
 
 ## `tellraw` (`RunServer.Convenience.tellraw` | `RS._.tellraw`)
 [`_rsruntime/lib/rs_convenience.py`](/_rsruntime/lib/rs_convenience.py "Source")  
-[Standalone doc: parts/RunServer/Convenience/tellraw.md](./parts/RunServer/Convenience/tellraw.md)  
+[Standalone doc: parts/RunServer/Convenience/RunServer.Convenience.tellraw.md](RunServer.Convenience.tellraw.md)  
 > Tells a user something. See RS.TR.text for more advanced usage
 >> This function uses RS.TR.itell
 
@@ -3500,6 +3637,7 @@ def run_command(self, user: UserManager.User, line: str, not_secure: bool = Fals
 @staticmethod
 def tell(self, text: ForwardRef('TellRaw') | tuple[str | dict] | str)
 ```
+
 [`_rsruntime/lib/rs_usermgr.py@96:101`](/_rsruntime/lib/rs_usermgr.py#L96)
 
 <details>
